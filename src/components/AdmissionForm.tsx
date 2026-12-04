@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { SITE_CONTENT } from '../constants/siteContent';
 import { SectionHeader } from './IslamicOrnaments';
+import { AdmissionQrCard } from './AdmissionQrCard';
 
 interface FormValues {
   name: string;
@@ -707,6 +708,9 @@ export const AdmissionForm: React.FC = () => {
             </AnimatePresence>
           </div>
         </motion.div>
+
+        {/* Scannable QR Code Card for Instant Direct Form Access */}
+        <AdmissionQrCard />
       </div>
     </section>
   );

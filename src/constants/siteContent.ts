@@ -145,7 +145,7 @@ export const SITE_CONTENT = {
       },
       {
         number: 10,
-        title: 'Transmission',
+        title: 'Translation',
         gradient: 'from-[#16A34A] to-[#15803D]',
       },
     ] as GrammarTopic[],

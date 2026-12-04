@@ -6,6 +6,7 @@
  * `src/constants/siteContent.ts` میں موجود `SITE_CONTENT` آبجیکٹ میں محفوظ ہیں۔
  */
 
+import { useEffect } from 'react';
 import { MotionConfig } from 'motion/react';
 import { SITE_CONTENT } from './constants/siteContent';
 import { Navbar } from './components/Navbar';
@@ -22,6 +23,16 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 export { SITE_CONTENT };
 
 export default function App() {
+  useEffect(() => {
+    if (window.location.hash === '#admission-form') {
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById('admission-form');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+      return () => window.clearTimeout(timer);
+    }
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <div
