@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+/* Jameel Noori Nastaleeq (local + verified jsDelivr / unpkg WOFF2 CDN) */
+@font-face {
+  font-family: "Jameel Noori Nastaleeq";
+  src:
+    local("Jameel Noori Nastaleeq"),
+    local("JameelNooriNastaliq"),
+    url("https://cdn.jsdelivr.net/npm/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2") format("woff2"),
+    url("https://unpkg.com/jameel-noori@1.1.2/fonts/jameel-noori-nastaleeq4.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bombay Black (local system/device font + optional self-hosted /fonts/BombayBlack.*) */
+@font-face {
+  font-family: "Bombay Black";
+  src:
+    local("Bombay Black"),
+    local("Bombay Black Unicode"),
+    local("BombayBlack"),
+    url("/fonts/BombayBlack.woff2") format("woff2"),
+    url("/fonts/BombayBlack.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-urdu-body: "Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  --font-urdu-display: "Bombay Black", "Noto Naskh Arabic", "Aref Ruqaa", serif;
+  --font-urdu-heavy: "Noto Naskh Arabic", "Bombay Black", "Aref Ruqaa", sans-serif;
+  --font-ltr: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-emerald-deep: #053D29;
+  --color-emerald-rich: #0A5438;
+  --color-gold-warm: #C8922A;
+  --color-gold-bright: #E5B85B;
+  --color-sage-soft: #F4F8F6;
+  --color-ink: #0D241C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-urdu-body);
+    direction: rtl;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-urdu-body);
+    line-height: 1.9;
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #0d241c;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+}
+
+/* Typographic helpers for Urdu Nastaliq & crisp UI headings */
+.font-urdu-body {
+  font-family: var(--font-urdu-body);
+  line-height: 1.95;
+}
+
+.font-urdu-heading {
+  font-family: var(--font-urdu-display);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.font-urdu-heavy {
+  font-family: var(--font-urdu-heavy);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.font-ltr {
+  font-family: var(--font-ltr);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Crisp Gold Text for Dark Surfaces */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF3CE 0%, #E5B85B 55%, #C8922A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
